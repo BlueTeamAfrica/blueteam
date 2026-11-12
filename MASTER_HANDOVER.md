@@ -1,6 +1,6 @@
 # MASTER_HANDOVER.md
 
-**Last updated:** 2026-06-09  
+**Last updated:** 2026-11-12  
 **Scope:** Cross-project navigation document for all Mohamed El-Daby / Blue Team Africa codebases.  
 **Audience:** Claude Code (and any future technical partner) starting cold.
 
@@ -24,12 +24,25 @@
 | 4 | **secure-reporter-dashboard** (Secure Desk) | `~/Documents/secure-reporter-shared/secure-reporter-dashboard/` | `BlueTeamAfrica/blueteam-secure-desk` | **UNKNOWN** custom domain; Vercel preview known | Next.js (App Router), Firebase Admin, Supabase service role, docx | Vercel (**CERTAIN**) | Active — production debugging |
 | 5 | **SudanFacts / Atar** (editorial brand) | No separate codebase — config layer inside secure-reporter-dashboard | N/A | `new.sudanfacts.org` (WordPress, separate) | WordPress (public site); `factsd` workspace config (dashboard) | WordPress hosting (**UNKNOWN**) | Config active; WordPress status **UNKNOWN** |
 | 6 | **Ikseer** | `~/Documents/Ikseer/` (PDFs/DOCX archive only) | None | None | No codebase | N/A | Archive only — no active dev |
+| 7 | **college-lms** (LMS for Sudanese private colleges, unnamed) | `~/Documents/college-lms/` | Not created yet (planned `BlueTeamAfrica/college-lms`, private) | None | Leaning Next.js + Vercel + Supabase (not confirmed) | **UNKNOWN** | Brainstorming — no code |
 
 ### Notes
 
 - **blueteam-portal** lives only in the standalone repo `~/Documents/blueteam-portal/`. The nested copy that used to be in `blueteamafrica/blueteam-portal/` was deliberately deleted — do not recreate it.
 - **secure-reporter-app** and **secure-reporter-dashboard** share a Firebase project and Supabase bucket. They are a paired system — never change encryption keys on one without coordinating the other.
 - **Fintech / firewall consulting** work has no dedicated repo; treat each engagement as standalone. Referenced in user's project list but no artifact path found. (**INFERRED**)
+
+### college-lms (LMS for Sudanese private colleges, unnamed)
+
+* What: Own LMS product for Sudanese private colleges, customizable per college. No product name yet ("Al-Mogran" dropped Nov 12 2026).
+* Local path: `~/Documents/college-lms/` (WSL)
+* GitHub: not created yet (planned `BlueTeamAfrica/college-lms`, private)
+* Claude project: "College LMS"
+* Status (Nov 12 2026): Brainstorming. No code. Stack leaning Next.js + Vercel + Supabase, not confirmed.
+* Dates: scope locked Nov 13, features frozen Dec 18, marketable MVP Dec 31.
+* Docs: `CLAUDE.md`, `docs/DECISIONS.md`, `docs/brainstorm/`
+* Tasks and dates: Notion, Blue Team HQ, project "LMS".
+* Rules: RLS on every tenant table with tests; fake data only; no secrets in git.
 
 ---
 
