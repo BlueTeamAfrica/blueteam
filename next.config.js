@@ -49,8 +49,18 @@ const nextConfig = {
       { source: '/erp-crm',               destination: '/services/erp', permanent: true },
       { source: '/hrm',                   destination: '/services/erp', permanent: true },
       { source: '/inventory-pos',         destination: '/services/erp', permanent: true },
-      { source: '/monitoring-evaluation', destination: '/services',     permanent: true },
-      { source: '/proposal-writing',      destination: '/contact',      permanent: true },
+      // Retired /services/<slug> URLs (old [slug] route and mistyped links), EN and AR.
+      // /services/monitoring-evaluation and /services/proposal-writing return 410 in proxy.ts.
+      { source: '/services/erp-crm',               destination: '/services/erp',               permanent: true },
+      { source: '/ar/services/erp-crm',            destination: '/ar/services/erp',            permanent: true },
+      { source: '/services/inventory-pos',         destination: '/services/erp',               permanent: true },
+      { source: '/ar/services/inventory-pos',      destination: '/ar/services/erp',            permanent: true },
+      { source: '/services/crm-development',       destination: '/services/crm',               permanent: true },
+      { source: '/ar/services/crm-development',    destination: '/ar/services/crm',            permanent: true },
+      { source: '/services/erpnext-development',   destination: '/services/erp',               permanent: true },
+      { source: '/ar/services/erpnext-development', destination: '/ar/services/erp',           permanent: true },
+      { source: '/services/integrations',          destination: '/services/custom-systems',    permanent: true },
+      { source: '/ar/services/integrations',       destination: '/ar/services/custom-systems', permanent: true },
       // English-only pages; runs before the next-intl proxy. /ar/blog (listing) is not matched.
       // Blog slugs duplicate englishOnlyBlogSlugs in i18n/english-only.ts (a plain .js config
       // can't import it); keep both lists in sync. Posts with an Arabic version are not listed.

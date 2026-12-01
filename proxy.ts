@@ -32,8 +32,23 @@ const serviceRedirects: Record<string, string> = {
   '/ui-ux': '/services/ui-ux',
 }
 
+// Retired pages with no equivalent service: 410 Gone (EN and /ar), no redirect.
+const gonePaths = new Set([
+  '/services/monitoring-evaluation',
+  '/services/proposal-writing',
+  '/monitoring-evaluation',
+  '/proposal-writing',
+])
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  if (gonePaths.has(pathname.replace(/^\/(en|ar)(?=\/|$)/, ''))) {
+    return new NextResponse('410 Gone', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
+  }
 
   // Legacy service URL redirects (strip locale prefix first for matching)
   const strippedPath = pathname.replace(/^\/(en|ar)/, '') || '/'
