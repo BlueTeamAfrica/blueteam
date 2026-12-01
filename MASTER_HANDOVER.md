@@ -98,7 +98,7 @@ Ordered by operational risk (production breakage) → user-facing functionality 
 
 | Role | Name | Email / Channel | Notes |
 |------|------|----------------|-------|
-| Owner / Technical lead | Mohamed El-Daby | eldabyk@gmail.com | All projects |
+| Owner / Technical lead | Mohamed El-Daby | contact@blueteamafrica.com | All projects |
 | Hosting / Vercel billing | _(fill in)_ | _(fill in)_ | Vercel account owner |
 | Firebase account admin | _(fill in)_ | _(fill in)_ | Owns Firebase console for the `blueteamafrica` project |
 
