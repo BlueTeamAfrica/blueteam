@@ -7,12 +7,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/_next/static/'],
         disallow: ['/api/', '/_next/', '/admin/'],
       },
       {
         userAgent: 'Googlebot',
-        allow: '/',
+        allow: ['/', '/_next/static/'],
         disallow: ['/api/', '/_next/', '/admin/'],
       },
       // AI crawlers: explicitly allowed. A named group overrides '*' for that bot,
@@ -31,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           'Applebot-Extended',
           'CCBot',
         ],
-        allow: '/',
+        allow: ['/', '/_next/static/'],
         disallow: ['/api/', '/_next/', '/admin/'],
       },
     ],
