@@ -90,8 +90,8 @@ export default async function Home() {
     },
     "areaServed": countriesServed(),
     "sameAs": [
-      "https://www.linkedin.com/company/blue-team-africa",
-      "https://about.me/blueteamafrica"
+      "https://www.facebook.com/profile.php?id=61585128246041",
+      "https://www.linkedin.com/company/blue-team-africa"
     ],
     "description": "Blue Team Africa builds secure, bilingual websites, apps and systems for NGOs, media and businesses working on Sudan and across East Africa.",
     "foundingDate": "2023-09-16",
