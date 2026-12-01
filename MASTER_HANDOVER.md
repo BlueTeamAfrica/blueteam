@@ -33,7 +33,7 @@ Scope: this file covers blueteamafrica.com only. Other projects' plans live in p
 
 | Firebase project | Used by | Auth | Firestore | Admin SDK method |
 |-----------------|---------|------|-----------|-----------------|
-| **blueteamafrica marketing** | `blueteamafrica` leads API | Not used | `leads` collection (production) | `FIREBASE_SERVICE_ACCOUNT_KEY` (JSON) — **RESOLVED 2026-07-07**: key was present in Vercel prod but belonged to `sudanfcts-reporting` (wrong project), causing `PERMISSION_DENIED` on every write for ~208 days. Regenerated from correct `blueteamafrica` project and replaced. Verified working. |
+| **blueteamafrica marketing** | `blueteamafrica` leads API | Not used | `leads` collection (production) | `FIREBASE_SERVICE_ACCOUNT_KEY` (JSON) — **RESOLVED 2026-07-07**: key was present in Vercel prod but belonged to a different Firebase project, causing `PERMISSION_DENIED` on every write for ~208 days. Regenerated from correct `blueteamafrica` project and replaced. Verified working. |
 
 > **IMPORTANT:** This site's Firebase project (`blueteamafrica`) is separate from every other product's. Do not mix configs.
 
@@ -75,7 +75,7 @@ Status markers: `[ ]` open, `[x]` closed/done, `[?]` unclear.
 
 | # | Thread | Certainty |
 |---|--------|-----------|
-| 1 | `[x]` **RESOLVED 2026-07-07** — Contact form Firestore write was silently failing for ~208 days. Root cause: `FIREBASE_SERVICE_ACCOUNT_KEY` held a service account from `sudanfcts-reporting` (Secure Reporter's Firebase project), not `blueteamafrica`. Admin SDK authenticated fine but got `PERMISSION_DENIED` on the actual write. Key regenerated from the correct project, replaced in Vercel. Verified: real document landed in `leads` collection in Firebase Console. Fallback path now returns `storage: "degraded"` instead of silently claiming success (commit 58d9fbb). | RESOLVED |
+| 1 | `[x]` **RESOLVED 2026-07-07** — Contact form Firestore write was silently failing for ~208 days. Root cause: `FIREBASE_SERVICE_ACCOUNT_KEY` held a service account from a different Firebase project, not `blueteamafrica`. Admin SDK authenticated fine but got `PERMISSION_DENIED` on the actual write. Key regenerated from the correct project, replaced in Vercel. Verified: real document landed in `leads` collection in Firebase Console. Fallback path now returns `storage: "degraded"` instead of silently claiming success (commit 58d9fbb). | RESOLVED |
 | 2 | `[ ]` Verify no image 404s on production (`public/images/`) | INFERRED from historical docs |
 | 3 | `[ ]` `firestore.rules.temp` exists alongside `firestore.rules` — undetermined if stale or mid-change | CERTAIN file exists, UNKNOWN purpose |
 | 4 | `[ ]` Uncommitted deletions of multiple `.md` report files staged on `main` as of 2026-07-03 audit — confirm intentional before `git add -A` | CERTAIN (git status) |
@@ -88,7 +88,7 @@ Ordered by operational risk (production breakage) → user-facing functionality 
 
 | Priority | Project | What | Why |
 |----------|---------|------|-----|
-| **1** | blueteamafrica | ~~Fix contact form Firestore write~~ **RESOLVED 2026-07-07** — wrong-project service account (`sudanfcts-reporting` key in `blueteamafrica` env), not missing creds. Key replaced, fallback logic hardened. | Fixed — verify `client_email` matches `blueteamafrica` project if key is ever rotated |
+| **1** | blueteamafrica | ~~Fix contact form Firestore write~~ **RESOLVED 2026-07-07** — wrong-project service account (a key from a different Firebase project in `blueteamafrica` env), not missing creds. Key replaced, fallback logic hardened. | Fixed — verify `client_email` matches `blueteamafrica` project if key is ever rotated |
 
 ---
 
